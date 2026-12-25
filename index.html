@@ -140,7 +140,49 @@
       <p>Selected academic research projects. Open “Project details” for the full write-up.</p>
     </div>
 
-    <!-- ---------- Project 1: Soft gripper ---------- -->
+    <!-- ---------- Project 1: Dual-arm pen and cap assembly ---------- -->
+    <article class="project reveal">
+      <div class="project-top">
+        <div class="project-media"><img src="images/pen-assembly.jpg" alt="HEAL and Franka FR3 robot arms joining a cap and a pen above the part trays"></div>
+        <div class="project-intro">
+          <div class="meta">IITGN Robotics Lab</div>
+          <h3>Dual-Arm Assembly of Pens and Caps Using Heterogeneous Robots</h3>
+          <p>A Franka FR3 picks up a pen and a HEAL arm picks up a cap from loosely filled trays, then the two arms join them in mid-air, guided by one overhead RGB-D camera.</p>
+          <div class="tags"><span class="tag">ROS 2</span><span class="tag">Bimanual Manipulation</span><span class="tag">Franka FR3</span><span class="tag">HEAL</span><span class="tag">RGB-D Perception</span><span class="tag">Motion Planning</span></div>
+          <div class="plinks">
+            <a href="https://www.youtube.com/watch?v=T3IpgCdz9iM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a>
+            <a href="files/pen-cap-assembly-report.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/></svg>Project Report</a>
+          </div>
+        </div>
+      </div>
+      <details>
+        <summary>Project details</summary>
+        <div class="project-body">
+          <div class="stats">
+            <div class="stat"><b>~20 s</b><span>Average cycle time</span></div>
+            <div class="stat"><b>10×</b><span>Faster than the first version (~200 s)</span></div>
+            <div class="stat"><b>32</b><span>Cycles across five completed batches</span></div>
+            <div class="stat"><b>8</b><span>Cycles in the longest continuous batch</span></div>
+          </div>
+          <ol class="steps">
+            <li><div><h4>Perception &amp; detection</h4><p>An overhead RealSense D455F captures colour and depth images. Classical image processing finds the position and orientation of every pen and cap, with no trained AI model.</p></div></li>
+            <li><div><h4>Task planning</h4><p>A rule-based planner excludes parts that cannot be grasped, then ranks the rest by accessibility, occlusion, clearance and distance to choose the next pen and cap.</p></div></li>
+            <li><div><h4>Motion planning</h4><p>Inverse kinematics is solved along smoothed paths for both arms. Reach and joint limits are checked before a pair is accepted, and another part is selected if the check fails.</p></div></li>
+            <li><div><h4>Parallel grasp &amp; insertion</h4><p>Both arms grasp at the same time and align at predefined assembly poses. HEAL then pushes the cap onto the pen in three speed stages, slowing to 4 mm/s for the final 10 mm.</p></div></li>
+            <li><div><h4>Release &amp; re-detection</h4><p>Franka drops the assembled pen in the bin. The next cycle is detected and planned during the current insertion, so the arms do not wait for a new plan.</p></div></li>
+          </ol>
+          <div class="subgrid">
+            <div class="sub"><h4>Key Innovation</h4><p>Two different robot arms work in parallel, with detection and planning overlapping the insertion. Custom gripper jaws position the pen tail and the closed end of the cap.</p></div>
+            <div class="sub"><h4>Methodology</h4><p>RGB-D detection → rule-based part selection → IK and feasibility checks → parallel grasping → position-monitored insertion, built on ROS 2 Humble with joint velocity control.</p></div>
+            <div class="sub"><h4>Key Findings</h4><ul><li>Five of seven batches on the real robots were completed</li><li>Insertion is monitored by position, as HEAL has no force sensing</li><li>One missed cap went undetected, so a success rate is not yet reported</li></ul></div>
+            <div class="sub"><h4>Applications &amp; Next Steps</h4><p>An explainable approach to small-part assembly that needs no training data. Next steps are camera inspection of each assembled pen and more tests to measure reliability.</p></div>
+          </div>
+          <div class="video-embed" style="padding:0"><iframe src="https://www.youtube-nocookie.com/embed/T3IpgCdz9iM" title="Video demonstration of dual-arm pen and cap assembly" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        </div>
+      </details>
+    </article>
+
+    <!-- ---------- Project 2: Soft gripper ---------- -->
     <article class="project reveal">
       <div class="project-top">
         <!-- To use a photo instead: <div class="project-media"><img src="images/gripper.jpg" alt="Soft gripper"></div> -->
@@ -175,7 +217,7 @@
       </details>
     </article>
 
-    <!-- ---------- Project 2: Green hydrogen ---------- -->
+    <!-- ---------- Project 3: Green hydrogen ---------- -->
     <article class="project reveal">
       <div class="project-top">
         <div class="project-media"><img src="images/energy.jpg" alt="energy"></div>
@@ -212,7 +254,7 @@
       </details>
     </article>
 
-    <!-- ---------- Project 3: Diesel emissions ---------- -->
+    <!-- ---------- Project 4: Diesel emissions ---------- -->
     <article class="project reveal">
       <div class="project-top">
         <div class="project-media"><img src="images/ice.jpg" alt="Soft gripper"></div>
